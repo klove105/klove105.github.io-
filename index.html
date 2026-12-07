@@ -2,27 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GHOST CYPHER | Official Multi-Album Vault</title>
+<title>GHOST CYPHER | Official Vault</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
 body{background:#07070b no-repeat center center fixed;background-size:cover;color:#f5f5fa;padding-bottom:95px}
 .ov{background:linear-gradient(180deg,rgba(7,7,11,.45),rgba(7,7,11,.85) 60%,#07070b);min-height:100vh;padding:16px}
 .ct{max-width:720px;margin:auto}
-.hr{text-align:center;padding:18px 10px}
-.bd{display:inline-block;background:rgba(0,240,255,.15);border:1px solid #00f0ff;color:#00f0ff;font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:20px;margin-bottom:10px}
+.hr{text-align:center;padding:16px 8px}
+.bd{display:inline-block;background:rgba(0,240,255,.15);border:1px solid #00f0ff;color:#00f0ff;font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:20px;margin-bottom:8px}
 .tb,.ac{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 .tbtn{background:#12121c;color:#ccc;border:1px solid #333;padding:8px 14px;border-radius:20px;font-weight:800;font-size:.82rem;cursor:pointer}
 .tbtn.on{background:#ff003c;color:#fff;border-color:#ff003c}
 .cv{width:190px;height:190px;object-fit:cover;border-radius:14px;border:2px solid #00f0ff;margin:8px 0}
-h1{font-size:2.3rem;letter-spacing:3px;text-shadow:0 0 18px #ff003c}
-.bio{color:#d0d0e0;font-size:.88rem;max-width:500px;margin:6px auto 14px}
-.b{background:#00f0ff;color:#050508;border:none;padding:10px 16px;border-radius:30px;font-weight:800;font-size:.85rem;text-decoration:none;cursor:pointer}
+h1{font-size:2.2rem;letter-spacing:3px;text-shadow:0 0 18px #ff003c}
+.bio{color:#d0d0e0;font-size:.88rem;max-width:500px;margin:6px auto 12px}
+.b{background:#00f0ff;color:#050508;border:none;padding:10px 15px;border-radius:30px;font-weight:800;font-size:.84rem;text-decoration:none;cursor:pointer}
 .rd{background:#ff003c;color:#fff}.gd{background:#ffb700;color:#050508}.gl{background:rgba(15,15,24,.9);color:#fff;border:1px solid #444}
-.st{font-size:.8rem;text-transform:uppercase;letter-spacing:2px;color:#00f0ff;margin:20px 0 8px;font-weight:800}
-.tr{background:rgba(14,14,22,.86);border:1px solid #262638;padding:11px 13px;border-radius:10px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.st{font-size:.8rem;text-transform:uppercase;letter-spacing:2px;color:#00f0ff;margin:18px 0 8px;font-weight:800}
+.tr{background:rgba(14,14,22,.86);border:1px solid #262638;padding:10px 12px;border-radius:10px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tr.on{background:rgba(255,0,60,.22);border-color:#ff003c}
 .tl{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1}
-.cd{background:rgba(14,14,22,.9);border:1px solid #2c2c40;border-radius:14px;padding:15px;margin-top:16px}
+.cd{background:rgba(14,14,22,.9);border:1px solid #2c2c40;border-radius:14px;padding:14px;margin-top:16px}
 input,textarea,select{width:100%;background:#0a0a12;border:1px solid #333;color:#fff;padding:9px;border-radius:8px;margin-bottom:8px}
 .cm{border-left:3px solid #00f0ff;padding:8px;background:rgba(255,255,255,.04);margin-top:8px}
 .pb{position:fixed;bottom:0;left:0;right:0;background:#0a0a10;border-top:1px solid #ff003c;padding:9px 14px;z-index:99}
@@ -35,7 +35,7 @@ audio{width:100%;height:34px;margin-top:4px}
     <div class="bd">✔ VERIFIED INDEPENDENT ARTIST</div>
     <h1>GHOST CYPHER</h1>
     <div class="tb" id="tabs"></div>
-    <img class="cv" id="cov" src="cover1.jpg" alt="Cover">
+    <img class="cv" id="cov" src="download~2.jpeg" alt="Cover">
     <p class="bio" id="bio"></p>
     <div class="ac">
       <button class="b rd" onclick="playIdx(0)">▶ Stream Album</button>
@@ -49,7 +49,7 @@ audio{width:100%;height:34px;margin-top:4px}
   <div class="st" id="ah"></div>
   <div id="tl"></div>
   <div class="cd" id="ai" style="border-color:#00f0ff">
-    <div class="st" style="margin-top:0">🎙 AI Song Studio &amp; New Album Loader</div>
+    <div class="st" style="margin-top:0">🎙 AI Song Studio &amp; Album Loader</div>
     <select id="st">
       <option value="Dark cyberpunk boom-bap rap, heavy 808s, crushing baritone vocal, triple-time">Cyberpunk Baritone Triple-Time</option>
       <option value="Icy ambient synth pads, slow-rolling 808 sub-bass, rapid baritone rap">Sub-Zero Dark Trap / 808s</option>
@@ -64,7 +64,7 @@ audio{width:100%;height:34px;margin-top:4px}
     <div class="ac" style="justify-content:flex-start">
       <button class="b gl" onclick="document.getElementById('nc').click()">🖼 Pick Cover</button>
       <button class="b rd" onclick="document.getElementById('nm').click()">🎵 Load MP3s</button>
-      <input type="file" id="nc" accept="image/*" style="display:none" onchange="pc(this.files[0])">
+      <input type="file" id="nc" accept="image/*" style="display:none" onchange="pc(this.files.item(0))">
       <input type="file" id="nm" accept="audio/*" multiple style="display:none" onchange="ba(this.files)">
     </div>
   </div>
@@ -83,20 +83,20 @@ document.body.style.backgroundImage="url('https://files."+"catbox.moe/ng8yds.jpg
 document.getElementById("cb").href="https://cash."+"app/$GhostCypher105617";
 document.getElementById("sb").href=S;
 document.getElementById("yb").href="https://www.youtube."+"com/upload";
-const al=[
-  {n:"Static & Steel",c:"cover1.jpg",b:"Raw Midwest grit & sub-rattling 808s. Stream free or grab downloads in the store.",s:[{t:"System Boot (Intro)",f:"steel01.mp3"},{t:"Digital Phantom",f:"steel02.mp3"},{t:"Neon Graveyard",f:"steel03.mp3"},{t:"Overclocked",f:"steel04.mp3"},{t:"Ghost in the Machine (Interlude)",f:"steel05.mp3"},{t:"Cold Circuits",f:"steel06.mp3"},{t:"Zero Trace",f:"steel07.mp3"},{t:"Hard Drive",f:"steel08.mp3"},{t:"Terminal Velocity",f:"steel09.mp3"},{t:"Disconnect (Outro)",f:"steel10.mp3"}]},
-  {n:"Straight Out of Cyber",c:"cover2.jpg",b:"The massive 5-minute master sequel album. Crushing baritone flows & boom-bap cyber warfare.",s:[{t:"Straight Out of Cyber",f:"cyber01.mp3"},{t:"Neon Outlaw",f:"cyber02.mp3"},{t:"Sub-Zero Protocol",f:"cyber03.mp3"},{t:"Glitch in the Matrix",f:"cyber04.mp3"},{t:"Firewall Killer",f:"cyber05.mp3"},{t:"Overclocked Overlord",f:"cyber06.mp3"},{t:"Neon Graveyard II",f:"cyber07.mp3"},{t:"Silicon Syndicate",f:"cyber08.mp3"},{t:"Terminal Velocity II",f:"cyber09.mp3"},{t:"System Disconnect",f:"cyber10.mp3"}]}
-];
+const al=new Array(
+  {n:"Static & Steel",c:"download~2.jpeg",b:"Raw Midwest grit & sub-rattling 808s. Stream free or grab downloads in the store.",s:new Array({t:"System Boot (Intro)",f:"System Boot (Intro).mp3"},{t:"Digital Phantom",f:"Digital Phantom.mp3"},{t:"Neon Graveyard",f:"Neon Graveyard.mp3"},{t:"Overclocked",f:"Overclocked.mp3"},{t:"Ghost in the Machine (Interlude)",f:"Ghost in the Machine (Interlude).mp3"},{t:"Cold Circuits",f:"Cold Circuits.mp3"},{t:"Zero Trace",f:"Zero trace.mp3"},{t:"Hard Drive",f:"Hard Drive.mp3"},{t:"Terminal Velocity",f:"Terminal Velocity.mp3"},{t:"Disconnect (Outro)",f:"Disconnect (Outro).mp3"})},
+  {n:"Straight Out of Cyber",c:"Cyber03.jpg",b:"The massive 5-minute master sequel album. Crushing baritone flows & boom-bap cyber warfare.",s:new Array({t:"Mainframe Militia",f:"Mainframe Militia.mp3"},{t:"Neon Outlaw",f:"Neon Outlaw.mp3"},{t:"Sub-Zero Protocol",f:"Sub-Zero Protocol.mp3"},{t:"Glitch in the Matrix",f:"Glitch in the Matrix.mp3"},{t:"Firewall Killer",f:"Firewall Killer.mp3"},{t:"Overclocked Overlord",f:"Overclocked Overlord.mp3"},{t:"Neon Graveyard II",f:"Neon Graveyard II (Full 5-Minute Master).mp3"},{t:"Silicon Syndicate",f:"Silicon Syndicate.mp3"},{t:"Terminal Velocity II",f:"Terminal Velocity II (Harder Sub-Bass).mp3"},{t:"System Disconnect",f:"System Disconnect (Full 5-Minute Master).mp3"})}
+);
 let ca=0,cu=0,pC="";const au=document.getElementById("au"),cv=document.getElementById("cov");
-cv.onerror=function(){if(this.src.indexOf(".jpg")>-1){this.src=this.src.replace(".jpg",".png");}else{document.getElementById("pt").textContent="Missing cover on GitHub: "+al[ca].c;}};
+cv.onerror=function(){if(this.src.indexOf("Cyber03.jpg")>-1){this.src="cyber_cover.jpeg";}else if(this.src.indexOf("download~2.jpeg")>-1){this.src="cover1.jpg";}};
 function el(g,c,x){const d=document.createElement(g);if(c)d.className=c;if(x!==undefined)d.textContent=x;return d;}
 function rn(){
   const tb=document.getElementById("tabs");tb.innerHTML="";
-  for(let i=0;i<al.length;i++){(function(k){const b=el("button","tbtn"+(k===ca?" on":""),"💿 "+al[k].n);b.onclick=function(){ca=k;cu=0;rn();};tb.appendChild(b);})(i);}
-  const a=al[ca];cv.src=a.c;document.getElementById("bio").textContent=a.b;document.getElementById("ah").textContent="Album • "+a.n+" ($0.99 / Track • $10 Album)";
+  for(let i=0;i<al.length;i++){(function(k){const b=el("button","tbtn"+(k===ca?" on":""),"💿 "+al.at(k).n);b.onclick=function(){ca=k;cu=0;rn();};tb.appendChild(b);})(i);}
+  const a=al.at(ca);cv.src=a.c;document.getElementById("bio").textContent=a.b;document.getElementById("ah").textContent="Album • "+a.n+" ($0.99 / Track • $10 Album)";
   const tl=document.getElementById("tl");tl.innerHTML="";
   for(let i=0;i<a.s.length;i++){(function(k){
-    const s=a.s[k],r=el("div","tr"+(k===cu?" on":"")),lf=el("div","tl");lf.onclick=function(){playIdx(k);};
+    const s=a.s.at(k),r=el("div","tr"+(k===cu?" on":"")),lf=el("div","tl");lf.onclick=function(){playIdx(k);};
     lf.appendChild(el("b","",String(k+1).padStart(2,"0")));lf.appendChild(el("span","",s.t));
     const bt=el("div","ac");bt.style.margin="0";
     const pp=el("button","b",(k===cu&&!au.paused?"❚❚":"▶"));pp.style.padding="6px 11px";pp.onclick=function(){playIdx(k);};
@@ -104,15 +104,14 @@ function rn(){
     bt.appendChild(pp);bt.appendChild(bp);r.appendChild(lf);r.appendChild(bt);tl.appendChild(r);
   })(i);}
 }
-function playIdx(i){cu=i;const s=al[ca].s[i];au.src=s.f.indexOf("blob:")===0?s.f:encodeURI(s.f);document.getElementById("pt").textContent="Playing: "+(i+1)+". "+s.t;au.play().catch(function(){document.getElementById("pt").textContent="Missing audio file on GitHub: "+s.f;});rn();}
-au.onended=function(){if(cu+1<al[ca].s.length)playIdx(cu+1);};au.onpause=rn;au.onplay=rn;
+function playIdx(i){cu=i;const s=al.at(ca).s.at(i);au.src=s.f.indexOf("blob:")===0?s.f:encodeURI(s.f);document.getElementById("pt").textContent="Playing: "+(i+1)+". "+s.t;au.play().catch(function(){document.getElementById("pt").textContent="Check exact GitHub filename: "+s.f;});rn();}
+au.onended=function(){if(cu+1<al.at(ca).s.length)playIdx(cu+1);};au.onpause=rn;au.onplay=rn;
 function pc(f){if(f){pC=URL.createObjectURL(f);alert("Cover ready: "+f.name);}}
-function ba(fs){if(!fs.length)return;const n=document.getElementById("na").value.trim()||"New Album",ns=[];for(let i=0;i<fs.length;i++)ns.push({t:fs[i].name.replace(/\.[^/.]+$/,""),f:URL.createObjectURL(fs[i])});al.push({n:n,c:pC||"cover1.jpg",b:"Official release: "+n,s:ns});ca=al.length-1;cu=0;rn();playIdx(0);}
+function ba(fs){if(!fs.length)return;const n=document.getElementById("na").value.trim()||"New Album",ns=new Array();for(let i=0;i<fs.length;i++)ns.push({t:fs.item(i).name.replace(/\.[^/.]+$/,""),f:URL.createObjectURL(fs.item(i))});al.push({n:n,c:pC||"download~2.jpeg",b:"Official release: "+n,s:ns});ca=al.length-1;cu=0;rn();playIdx(0);}
 function goAI(m){const tx="STYLE: "+document.getElementById("st").value+"\n\nLYRICS:\n"+document.getElementById("ly").value;if(navigator.clipboard)navigator.clipboard.writeText(tx).catch(function(){});window.open(m===1?"https://www.riffusion."+"com":"https://www.mureka."+"ai","_blank");}
 async function sh(){if(navigator.share){try{await navigator.share({title:"GHOST CYPHER",url:location.href});return;}catch(e){}}prompt("Copy link:",location.href);}
-function ar(){const n=document.getElementById("fn").value.trim()||"Fan",m=document.getElementById("fm").value.trim();if(!m)return;const l=JSON.parse(localStorage.getItem("gc")||"[]");l.unshift({n:n,m:m});localStorage.setItem("gc",JSON.stringify(l));document.getElementById("fm").value="";rr();}
-function rr(){const l=JSON.parse(localStorage.getItem("gc")||"[]"),v=document.getElementById("rv");v.innerHTML="";for(let i=0;i<l.length;i++){const c=el("div","cm");c.appendChild(el("b","",l[i].n+": "));c.appendChild(el("span","",l[i].m));v.appendChild(c);}}
-rn();rr();
+function ar(){const n=document.getElementById("fn").value.trim()||"Fan",m=document.getElementById("fm").value.trim();if(!m)return;const c=el("div","cm");c.appendChild(el("b","",n+": "));c.appendChild(el("span","",m));document.getElementById("rv").prepend(c);document.getElementById("fm").value="";}
+rn();
 </script>
 </body>
 </html>
