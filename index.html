@@ -35,7 +35,7 @@ audio{width:100%;height:34px;margin-top:4px}
     <div class="bd">✔ VERIFIED INDEPENDENT ARTIST</div>
     <h1>GHOST CYPHER</h1>
     <div class="tb" id="tabs"></div>
-    <img class="cv" id="cov" src="download~2.jpeg" alt="Cover">
+    <img class="cv" id="cov" src="cover1.jpg" alt="Cover">
     <p class="bio" id="bio"></p>
     <div class="ac">
       <button class="b rd" onclick="playIdx(0)">▶ Stream Album</button>
@@ -84,11 +84,11 @@ document.getElementById("cb").href="https://cash."+"app/$GhostCypher105617";
 document.getElementById("sb").href=S;
 document.getElementById("yb").href="https://www.youtube."+"com/upload";
 const al=[
-  {n:"Static & Steel",c:"download~2.jpeg",b:"Raw Midwest grit & sub-rattling 808s. Stream free or grab downloads in the store.",s:[{t:"System Boot (Intro)",f:"System Boot (Intro).mp3"},{t:"Digital Phantom",f:"Digital Phantom.mp3"},{t:"Neon Graveyard",f:"Neon Graveyard.mp3"},{t:"Overclocked",f:"Overclocked.mp3"},{t:"Ghost in the Machine (Interlude)",f:"Ghost in the Machine (Interlude).mp3"},{t:"Cold Circuits",f:"Cold Circuits.mp3"},{t:"Zero Trace",f:"Zero trace.mp3"},{t:"Hard Drive",f:"Hard Drive.mp3"},{t:"Terminal Velocity",f:"Terminal Velocity.mp3"},{t:"Disconnect (Outro)",f:"Disconnect (Outro).mp3"}]},
-  {n:"Straight Out of Cyber",c:"cyber_cover.jpg",b:"The massive 5-minute master sequel album. Crushing baritone flows & boom-bap cyber warfare.",s:[{t:"Mainframe Militia",f:"cyber01.mp3"},{t:"Cybernetic Shock",f:"cyber02.mp3"},{t:"Sub-Zero Protocol",f:"cyber03.mp3"},{t:"Glitch in the Matrix",f:"cyber04.mp3"},{t:"Silicon Syndicate",f:"cyber05.mp3"},{t:"Firewall Killer",f:"cyber06.mp3"},{t:"Overclocked Overlord",f:"cyber07.mp3"},{t:"Neon Graveyard II",f:"cyber08.mp3"},{t:"Terminal Velocity II",f:"cyber09.mp3"},{t:"System Disconnect",f:"cyber10.mp3"}]}
+  {n:"Static & Steel",c:"cover1.jpg",b:"Raw Midwest grit & sub-rattling 808s. Stream free or grab downloads in the store.",s:[{t:"System Boot (Intro)",f:"steel01.mp3"},{t:"Digital Phantom",f:"steel02.mp3"},{t:"Neon Graveyard",f:"steel03.mp3"},{t:"Overclocked",f:"steel04.mp3"},{t:"Ghost in the Machine (Interlude)",f:"steel05.mp3"},{t:"Cold Circuits",f:"steel06.mp3"},{t:"Zero Trace",f:"steel07.mp3"},{t:"Hard Drive",f:"steel08.mp3"},{t:"Terminal Velocity",f:"steel09.mp3"},{t:"Disconnect (Outro)",f:"steel10.mp3"}]},
+  {n:"Straight Out of Cyber",c:"cover2.jpg",b:"The massive 5-minute master sequel album. Crushing baritone flows & boom-bap cyber warfare.",s:[{t:"Straight Out of Cyber",f:"cyber01.mp3"},{t:"Neon Outlaw",f:"cyber02.mp3"},{t:"Sub-Zero Protocol",f:"cyber03.mp3"},{t:"Glitch in the Matrix",f:"cyber04.mp3"},{t:"Firewall Killer",f:"cyber05.mp3"},{t:"Overclocked Overlord",f:"cyber06.mp3"},{t:"Neon Graveyard II",f:"cyber07.mp3"},{t:"Silicon Syndicate",f:"cyber08.mp3"},{t:"Terminal Velocity II",f:"cyber09.mp3"},{t:"System Disconnect",f:"cyber10.mp3"}]}
 ];
 let ca=0,cu=0,pC="";const au=document.getElementById("au"),cv=document.getElementById("cov");
-cv.onerror=function(){document.getElementById("pt").textContent="Missing cover file on GitHub: "+al[ca].c;};
+cv.onerror=function(){if(this.src.indexOf(".jpg")>-1){this.src=this.src.replace(".jpg",".png");}else{document.getElementById("pt").textContent="Missing cover on GitHub: "+al[ca].c;}};
 function el(g,c,x){const d=document.createElement(g);if(c)d.className=c;if(x!==undefined)d.textContent=x;return d;}
 function rn(){
   const tb=document.getElementById("tabs");tb.innerHTML="";
@@ -107,7 +107,7 @@ function rn(){
 function playIdx(i){cu=i;const s=al[ca].s[i];au.src=s.f.indexOf("blob:")===0?s.f:encodeURI(s.f);document.getElementById("pt").textContent="Playing: "+(i+1)+". "+s.t;au.play().catch(function(){document.getElementById("pt").textContent="Missing audio file on GitHub: "+s.f;});rn();}
 au.onended=function(){if(cu+1<al[ca].s.length)playIdx(cu+1);};au.onpause=rn;au.onplay=rn;
 function pc(f){if(f){pC=URL.createObjectURL(f);alert("Cover ready: "+f.name);}}
-function ba(fs){if(!fs.length)return;const n=document.getElementById("na").value.trim()||"New Album",ns=[];for(let i=0;i<fs.length;i++)ns.push({t:fs[i].name.replace(/\.[^/.]+$/,""),f:URL.createObjectURL(fs[i])});al.push({n:n,c:pC||"download~2.jpeg",b:"Official release: "+n,s:ns});ca=al.length-1;cu=0;rn();playIdx(0);}
+function ba(fs){if(!fs.length)return;const n=document.getElementById("na").value.trim()||"New Album",ns=[];for(let i=0;i<fs.length;i++)ns.push({t:fs[i].name.replace(/\.[^/.]+$/,""),f:URL.createObjectURL(fs[i])});al.push({n:n,c:pC||"cover1.jpg",b:"Official release: "+n,s:ns});ca=al.length-1;cu=0;rn();playIdx(0);}
 function goAI(m){const tx="STYLE: "+document.getElementById("st").value+"\n\nLYRICS:\n"+document.getElementById("ly").value;if(navigator.clipboard)navigator.clipboard.writeText(tx).catch(function(){});window.open(m===1?"https://www.riffusion."+"com":"https://www.mureka."+"ai","_blank");}
 async function sh(){if(navigator.share){try{await navigator.share({title:"GHOST CYPHER",url:location.href});return;}catch(e){}}prompt("Copy link:",location.href);}
 function ar(){const n=document.getElementById("fn").value.trim()||"Fan",m=document.getElementById("fm").value.trim();if(!m)return;const l=JSON.parse(localStorage.getItem("gc")||"[]");l.unshift({n:n,m:m});localStorage.setItem("gc",JSON.stringify(l));document.getElementById("fm").value="";rr();}
