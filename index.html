@@ -87,12 +87,13 @@ const al=[
   {n:"Static & Steel",c:"download~2.jpeg",b:"Raw Midwest grit & sub-rattling 808s. Stream free or grab downloads in the store.",s:[{t:"System Boot (Intro)",f:"System Boot (Intro).mp3"},{t:"Digital Phantom",f:"Digital Phantom.mp3"},{t:"Neon Graveyard",f:"Neon Graveyard.mp3"},{t:"Overclocked",f:"Overclocked.mp3"},{t:"Ghost in the Machine (Interlude)",f:"Ghost in the Machine (Interlude).mp3"},{t:"Cold Circuits",f:"Cold Circuits.mp3"},{t:"Zero Trace",f:"Zero trace.mp3"},{t:"Hard Drive",f:"Hard Drive.mp3"},{t:"Terminal Velocity",f:"Terminal Velocity.mp3"},{t:"Disconnect (Outro)",f:"Disconnect (Outro).mp3"}]},
   {n:"Straight Out of Cyber",c:"cyber_cover.jpg",b:"The massive 5-minute master sequel album. Crushing baritone flows & boom-bap cyber warfare.",s:[{t:"Mainframe Militia",f:"cyber01.mp3"},{t:"Cybernetic Shock",f:"cyber02.mp3"},{t:"Sub-Zero Protocol",f:"cyber03.mp3"},{t:"Glitch in the Matrix",f:"cyber04.mp3"},{t:"Silicon Syndicate",f:"cyber05.mp3"},{t:"Firewall Killer",f:"cyber06.mp3"},{t:"Overclocked Overlord",f:"cyber07.mp3"},{t:"Neon Graveyard II",f:"cyber08.mp3"},{t:"Terminal Velocity II",f:"cyber09.mp3"},{t:"System Disconnect",f:"cyber10.mp3"}]}
 ];
-let ca=0,cu=0,pC="";const au=document.getElementById("au");
+let ca=0,cu=0,pC="";const au=document.getElementById("au"),cv=document.getElementById("cov");
+cv.onerror=function(){document.getElementById("pt").textContent="Missing cover file on GitHub: "+al[ca].c;};
 function el(g,c,x){const d=document.createElement(g);if(c)d.className=c;if(x!==undefined)d.textContent=x;return d;}
 function rn(){
   const tb=document.getElementById("tabs");tb.innerHTML="";
   for(let i=0;i<al.length;i++){(function(k){const b=el("button","tbtn"+(k===ca?" on":""),"💿 "+al[k].n);b.onclick=function(){ca=k;cu=0;rn();};tb.appendChild(b);})(i);}
-  const a=al[ca];document.getElementById("cov").src=a.c;document.getElementById("bio").textContent=a.b;document.getElementById("ah").textContent="Album • "+a.n+" ($0.99 / Track • $10 Album)";
+  const a=al[ca];cv.src=a.c;document.getElementById("bio").textContent=a.b;document.getElementById("ah").textContent="Album • "+a.n+" ($0.99 / Track • $10 Album)";
   const tl=document.getElementById("tl");tl.innerHTML="";
   for(let i=0;i<a.s.length;i++){(function(k){
     const s=a.s[k],r=el("div","tr"+(k===cu?" on":"")),lf=el("div","tl");lf.onclick=function(){playIdx(k);};
@@ -103,7 +104,7 @@ function rn(){
     bt.appendChild(pp);bt.appendChild(bp);r.appendChild(lf);r.appendChild(bt);tl.appendChild(r);
   })(i);}
 }
-function playIdx(i){cu=i;const s=al[ca].s[i];au.src=s.f.indexOf("blob:")===0?s.f:encodeURI(s.f);document.getElementById("pt").textContent="Playing: "+(i+1)+". "+s.t;au.play();rn();}
+function playIdx(i){cu=i;const s=al[ca].s[i];au.src=s.f.indexOf("blob:")===0?s.f:encodeURI(s.f);document.getElementById("pt").textContent="Playing: "+(i+1)+". "+s.t;au.play().catch(function(){document.getElementById("pt").textContent="Missing audio file on GitHub: "+s.f;});rn();}
 au.onended=function(){if(cu+1<al[ca].s.length)playIdx(cu+1);};au.onpause=rn;au.onplay=rn;
 function pc(f){if(f){pC=URL.createObjectURL(f);alert("Cover ready: "+f.name);}}
 function ba(fs){if(!fs.length)return;const n=document.getElementById("na").value.trim()||"New Album",ns=[];for(let i=0;i<fs.length;i++)ns.push({t:fs[i].name.replace(/\.[^/.]+$/,""),f:URL.createObjectURL(fs[i])});al.push({n:n,c:pC||"download~2.jpeg",b:"Official release: "+n,s:ns});ca=al.length-1;cu=0;rn();playIdx(0);}
